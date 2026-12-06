@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Nearby STG invitation</title>
+  <script>
+    (() => {
+      const result = new URLSearchParams(window.location.hash.slice(1));
+      if (result.has("error") || result.has("error_code")) {
+        document.documentElement.dataset.invitation = "invalid";
+      } else if (result.get("type") === "invite" &&
+                 result.has("access_token") && result.has("refresh_token")) {
+        document.documentElement.dataset.invitation = "confirmed";
+      }
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .confirmed-title, .invalid-title, .invalid-message { display: none; }
+    [data-invitation="confirmed"] .confirmed-title,
+    [data-invitation="invalid"] .invalid-title,
+    [data-invitation="invalid"] .invalid-message { display: block; }
+    [data-invitation="confirmed"] .default-title,
+    [data-invitation="invalid"] .default-title,
+    [data-invitation="invalid"] .next-steps { display: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Nearby STG policies">
+      <a href="index.html">Nearby STG</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="default-title">Continue in Nearby STG</h1>
+    <h1 class="confirmed-title">Email confirmed</h1>
+    <h1 class="invalid-title">Invitation link unavailable</h1>
+    <p class="invalid-message">This link may have expired or already been used. If you already confirmed your email, open Nearby STG to continue. Otherwise, ask your test coordinator for a fresh invitation.</p>
+    <p class="next-steps">On your iPhone, open Nearby STG, tap <strong>Create Account</strong>, enter the email you were invited with, and tap <strong>Continue with invitation</strong>.</p>
+  </main>
+</body>
+</html>
